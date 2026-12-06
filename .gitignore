@@ -1,0 +1,32 @@
+# Virtual environments & Python caches
+.venv/
+venv/
+env/
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# Secrets & local environment overrides
+.env
+.env.local
+.env.*.local
+
+# Generated Vector DB indexes, runtime uploads & session logs
+data/chroma_db/
+data/chroma_granularity_tmp/
+data/uploads/
+data/audit_sessions.json
+
+# Temporary report renders & logs
+deliverables/*.tmp.html
+*.log
+
+# OS & IDE metadata
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

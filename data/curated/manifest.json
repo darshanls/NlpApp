@@ -1,0 +1,266 @@
+{
+  "domain": "News & Media Verification",
+  "generated_utc": "2026-12-06T14:28:34.313980+00:00",
+  "counts_by_type": {
+    "long_pdf": 8,
+    "short_pdf": 4,
+    "txt": 5,
+    "image": 6
+  },
+  "total_documents": 23,
+  "documents": [
+    {
+      "filename": "UN_Global_Principles_Information_Integrity_2024.pdf",
+      "relative_path": "data/curated/long_pdfs/UN_Global_Principles_Information_Integrity_2024.pdf",
+      "file_type": "long_pdf",
+      "page_count": 41,
+      "size_bytes": 1758880,
+      "sha256_prefix": "106a3c01c490c08c",
+      "organization": "United Nations",
+      "title": "United Nations Global Principles for Information Integrity (2024)",
+      "source_url": "https://www.un.org/sites/un2.un.org/files/un-global-principles-for-information-integrity-en.pdf"
+    },
+    {
+      "filename": "NIST_AI_100_4_Synthetic_Content_Transparency_2024.pdf",
+      "relative_path": "data/curated/long_pdfs/NIST_AI_100_4_Synthetic_Content_Transparency_2024.pdf",
+      "file_type": "long_pdf",
+      "page_count": 81,
+      "size_bytes": 4306208,
+      "sha256_prefix": "a387a4977db70d65",
+      "organization": "NIST (National Institute of Standards and Technology)",
+      "title": "Reducing Risks Posed by Synthetic Content (NIST AI 100-4, 2024)",
+      "source_url": "https://nvlpubs.nist.gov/nistpubs/ai/NIST.AI.100-4.pdf"
+    },
+    {
+      "filename": "Ofcom_Understanding_Misinformation_2024.pdf",
+      "relative_path": "data/curated/long_pdfs/Ofcom_Understanding_Misinformation_2024.pdf",
+      "file_type": "long_pdf",
+      "page_count": 18,
+      "size_bytes": 485503,
+      "sha256_prefix": "49f2fa0739cd2f7e",
+      "organization": "Ofcom (UK)",
+      "title": "Understanding Misinformation: Exploration of UK Adults' Behaviour and Attitudes (2024)",
+      "source_url": "https://www.ofcom.org.uk/siteassets/resources/documents/research-and-data/media-literacy-research/making-sense-of-media/dis-and-mis-information-research/mis-and-disinformation-report.pdf"
+    },
+    {
+      "filename": "Ofcom_Technical_Report_Misinformation_2024.pdf",
+      "relative_path": "data/curated/long_pdfs/Ofcom_Technical_Report_Misinformation_2024.pdf",
+      "file_type": "long_pdf",
+      "page_count": 22,
+      "size_bytes": 297117,
+      "sha256_prefix": "52e83e1a068edcbc",
+      "organization": "Ofcom (UK)",
+      "title": "Technical Report: Understanding Misinformation Survey Methodology (2024)",
+      "source_url": "https://www.ofcom.org.uk/siteassets/resources/documents/research-and-data/media-literacy-research/making-sense-of-media/dis-and-mis-information-research/technical-report_understanding-misinformation-an-exploration-of-uk-adults-behaviour-and-attitudes-2024.pdf"
+    },
+    {
+      "filename": "Adversarial_Misinformation_Detection_Brief_2024.pdf",
+      "relative_path": "data/curated/long_pdfs/Adversarial_Misinformation_Detection_Brief_2024.pdf",
+      "file_type": "long_pdf",
+      "page_count": 14,
+      "size_bytes": 411788,
+      "sha256_prefix": "ffcd2ef21165ff97",
+      "organization": "arXiv (Computer Science / Computational Journalism)",
+      "title": "Fighting Fire with Fire: Adversarial Prompting for Misinformation Detection (2024)",
+      "source_url": "https://arxiv.org/pdf/2401.04481"
+    },
+    {
+      "filename": "Multimodal_Fake_News_Verification_Brief_2024.pdf",
+      "relative_path": "data/curated/long_pdfs/Multimodal_Fake_News_Verification_Brief_2024.pdf",
+      "file_type": "long_pdf",
+      "page_count": 12,
+      "size_bytes": 6118750,
+      "sha256_prefix": "fda46490978c30bc",
+      "organization": "arXiv (Multimodal Media Verification)",
+      "title": "Fake News Detection and Manipulation Reasoning via Vision-Language Models (2024)",
+      "source_url": "https://arxiv.org/pdf/2407.02042"
+    },
+    {
+      "filename": "Reuters_Digital_News_Report_2024.pdf",
+      "relative_path": "data/curated/long_pdfs/Reuters_Digital_News_Report_2024.pdf",
+      "file_type": "long_pdf",
+      "page_count": 168,
+      "size_bytes": 30105630,
+      "sha256_prefix": "53f28d83f4cb5576",
+      "organization": "Reuters Institute for the Study of Journalism (University of Oxford)",
+      "title": "Reuters Institute Digital News Report 2024",
+      "source_url": "https://reutersinstitute.politics.ox.ac.uk/digital-news-report/2024"
+    },
+    {
+      "filename": "Reuters_AI_Chatbots_Fact_Checks_Factsheet_2024.pdf",
+      "relative_path": "data/curated/long_pdfs/Reuters_AI_Chatbots_Fact_Checks_Factsheet_2024.pdf",
+      "file_type": "long_pdf",
+      "page_count": 21,
+      "size_bytes": 6043479,
+      "sha256_prefix": "c3ac2447507255e2",
+      "organization": "Reuters Institute (University of Oxford)",
+      "title": "Factsheet: How Generative AI Chatbots Responded to Questions and Fact-Checks (2024)",
+      "source_url": "https://reutersinstitute.politics.ox.ac.uk/how-generative-ai-chatbots-responded-questions-and-fact-checks-about-2024-uk-general-election"
+    },
+    {
+      "filename": "EveryCRS_IF11333_Deep_Fakes_National_Security.pdf",
+      "relative_path": "data/curated/short_pdfs/EveryCRS_IF11333_Deep_Fakes_National_Security.pdf",
+      "file_type": "short_pdf",
+      "page_count": 3,
+      "size_bytes": 626673,
+      "sha256_prefix": "90e604b59b596ad2",
+      "organization": "Congressional Research Service (via EveryCRSReport)",
+      "title": "CRS In Focus IF11333: Deep Fakes and National Security",
+      "source_url": "https://www.everycrsreport.com/reports/IF11333.html"
+    },
+    {
+      "filename": "EveryCRS_IF10771_Information_Environment_Misinformation.pdf",
+      "relative_path": "data/curated/short_pdfs/EveryCRS_IF10771_Information_Environment_Misinformation.pdf",
+      "file_type": "short_pdf",
+      "page_count": 3,
+      "size_bytes": 477796,
+      "sha256_prefix": "9593b7d5756de95b",
+      "organization": "Congressional Research Service (via EveryCRSReport)",
+      "title": "CRS In Focus IF10771: Operations in the Information Environment",
+      "source_url": "https://www.everycrsreport.com/files/2024-11-29_IF10771_ce460ed092b161b6ddde2add47dd3ca25a3b479d.pdf"
+    },
+    {
+      "filename": "EveryCRS_IF12462_Social_Media_Algorithms_Moderation.pdf",
+      "relative_path": "data/curated/short_pdfs/EveryCRS_IF12462_Social_Media_Algorithms_Moderation.pdf",
+      "file_type": "short_pdf",
+      "page_count": 3,
+      "size_bytes": 379748,
+      "sha256_prefix": "ffcd7add24929f5b",
+      "organization": "Congressional Research Service (via EveryCRSReport)",
+      "title": "CRS In Focus IF12462: Social Media Algorithms, Content Recommendation & Moderation",
+      "source_url": "https://www.everycrsreport.com/files/2023-07-27_IF12462_77e275b461ceb247c27f7382f4558f162685cc8f.pdf"
+    },
+    {
+      "filename": "EveryCRS_IF12904_Social_Media_Policy_Considerations.pdf",
+      "relative_path": "data/curated/short_pdfs/EveryCRS_IF12904_Social_Media_Policy_Considerations.pdf",
+      "file_type": "short_pdf",
+      "page_count": 3,
+      "size_bytes": 433143,
+      "sha256_prefix": "611643bee29ac148",
+      "organization": "Congressional Research Service (via EveryCRSReport)",
+      "title": "CRS In Focus IF12904: Social Media Regulatory, Legal & Transparency Policy",
+      "source_url": "https://www.everycrsreport.com/files/2025-02-11_IF12904_acc0605a2a81413dfd389d9070200f56993ffb51.pdf"
+    },
+    {
+      "filename": "UN_Information_Integrity_Portal_Brief.txt",
+      "relative_path": "data/curated/texts/UN_Information_Integrity_Portal_Brief.txt",
+      "file_type": "txt",
+      "page_count": 1,
+      "size_bytes": 2136,
+      "sha256_prefix": "f1841ba127ec6a2b",
+      "organization": "United Nations",
+      "title": "United Nations Information Integrity Initiative Overview",
+      "source_url": "https://www.un.org/en/information-integrity"
+    },
+    {
+      "filename": "Reuters_Institute_DNR_2024_Executive_Summary.txt",
+      "relative_path": "data/curated/texts/Reuters_Institute_DNR_2024_Executive_Summary.txt",
+      "file_type": "txt",
+      "page_count": 1,
+      "size_bytes": 73488,
+      "sha256_prefix": "7f01eadc7d5cf119",
+      "organization": "Reuters Institute (University of Oxford)",
+      "title": "Reuters Institute Digital News Report 2024 \u2014 Executive Summary",
+      "source_url": "https://reutersinstitute.politics.ox.ac.uk/digital-news-report/2024/dnr-executive-summary"
+    },
+    {
+      "filename": "Wikipedia_Fact_Checking_And_Verification_Overview.txt",
+      "relative_path": "data/curated/texts/Wikipedia_Fact_Checking_And_Verification_Overview.txt",
+      "file_type": "txt",
+      "page_count": 1,
+      "size_bytes": 14434,
+      "sha256_prefix": "92484b21d9dc70fa",
+      "organization": "Wikipedia (MediaWiki Public Knowledge Extract)",
+      "title": "Fact-Checking & Journalistic Verification Reference",
+      "source_url": "https://en.wikipedia.org/w/api.php?action=query&prop=extracts&explaintext=1&titles=Fact-checking&format=json"
+    },
+    {
+      "filename": "Wikipedia_Disinformation_Overview.txt",
+      "relative_path": "data/curated/texts/Wikipedia_Disinformation_Overview.txt",
+      "file_type": "txt",
+      "page_count": 1,
+      "size_bytes": 14453,
+      "sha256_prefix": "f8d913d4703ecdee",
+      "organization": "Wikipedia (MediaWiki Public Knowledge Extract)",
+      "title": "Disinformation, Misinformation & Verification Reference",
+      "source_url": "https://en.wikipedia.org/w/api.php?action=query&prop=extracts&explaintext=1&titles=Disinformation&format=json"
+    },
+    {
+      "filename": "NIST_AI_100_4_Executive_Bulletin.txt",
+      "relative_path": "data/curated/texts/NIST_AI_100_4_Executive_Bulletin.txt",
+      "file_type": "txt",
+      "page_count": 1,
+      "size_bytes": 5182,
+      "sha256_prefix": "4bfa8ba6e01076e7",
+      "organization": "NIST",
+      "title": "NIST AI 100-4 Executive Bulletin",
+      "source_url": "https://nvlpubs.nist.gov/nistpubs/ai/NIST.AI.100-4.pdf"
+    },
+    {
+      "filename": "How_To_Spot_Fake_News_Infographic.jpg",
+      "relative_path": "data/curated/images/How_To_Spot_Fake_News_Infographic.jpg",
+      "file_type": "image",
+      "page_count": 1,
+      "size_bytes": 828795,
+      "sha256_prefix": "7ebb854d90c36ebd",
+      "organization": "IFLA / FactCheck.org via Wikimedia Commons",
+      "title": "How To Spot Fake News Infographic",
+      "source_url": "https://upload.wikimedia.org/wikipedia/commons/2/2e/How_To_Spot_Fake_News.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original"
+    },
+    {
+      "filename": "Disinformation_vs_Misinformation_Infographic.jpg",
+      "relative_path": "data/curated/images/Disinformation_vs_Misinformation_Infographic.jpg",
+      "file_type": "image",
+      "page_count": 1,
+      "size_bytes": 69271,
+      "sha256_prefix": "edc972bce30123a8",
+      "organization": "Wikimedia Commons",
+      "title": "Disinformation vs Misinformation Visual Guide",
+      "source_url": "https://upload.wikimedia.org/wikipedia/commons/5/5b/Disinformation_vs_Misinformation.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original"
+    },
+    {
+      "filename": "Web_Search_Digital_Literacy_Infographic.png",
+      "relative_path": "data/curated/images/Web_Search_Digital_Literacy_Infographic.png",
+      "file_type": "image",
+      "page_count": 1,
+      "size_bytes": 58530,
+      "sha256_prefix": "d31f1fa0164f634b",
+      "organization": "Wikimedia Commons",
+      "title": "Web Search Literacy & Verification Infographic",
+      "source_url": "https://upload.wikimedia.org/wikipedia/commons/4/46/Web_search_literacy_%28digital_literacy%29.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original"
+    },
+    {
+      "filename": "Lateral_Reading_Verification_Chart.png",
+      "relative_path": "data/curated/images/Lateral_Reading_Verification_Chart.png",
+      "file_type": "image",
+      "page_count": 1,
+      "size_bytes": 23200,
+      "sha256_prefix": "304fe5c885a82cbb",
+      "organization": "Wikimedia Commons",
+      "title": "Lateral Reading Media Verification Workflow",
+      "source_url": "https://upload.wikimedia.org/wikipedia/commons/f/f4/Lateral_Reading.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original"
+    },
+    {
+      "filename": "UN_Information_Integrity_Principles_Infographic.png",
+      "relative_path": "data/curated/images/UN_Information_Integrity_Principles_Infographic.png",
+      "file_type": "image",
+      "page_count": 1,
+      "size_bytes": 372918,
+      "sha256_prefix": "f7383bae4b37ed82",
+      "organization": "United Nations",
+      "title": "UN Global Principles for Information Integrity \u2014 Principles Overview Page",
+      "source_url": "https://www.un.org/sites/un2.un.org/files/un-global-principles-for-information-integrity-en.pdf"
+    },
+    {
+      "filename": "Ofcom_Misinformation_Survey_Chart_Page.png",
+      "relative_path": "data/curated/images/Ofcom_Misinformation_Survey_Chart_Page.png",
+      "file_type": "image",
+      "page_count": 1,
+      "size_bytes": 207447,
+      "sha256_prefix": "55ae2f38c6b9295b",
+      "organization": "Ofcom (UK)",
+      "title": "Ofcom Understanding Misinformation 2024 \u2014 Key Findings & Chart Page",
+      "source_url": "https://www.ofcom.org.uk/siteassets/resources/documents/research-and-data/media-literacy-research/making-sense-of-media/dis-and-mis-information-research/mis-and-disinformation-report.pdf"
+    }
+  ]
+}

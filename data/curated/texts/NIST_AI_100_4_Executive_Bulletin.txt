@@ -1,0 +1,114 @@
+Title: NIST AI 100-4 Synthetic Content Transparency — Executive Bulletin
+Organization: NIST
+Source URL: https://nvlpubs.nist.gov/nistpubs/ai/NIST.AI.100-4.pdf
+Retrieved UTC: 2026-12-06
+========================================================================
+
+--- Page 1 ---
+NIST Trustworthy and Responsible AI  
+NIST AI 100-4 
+Reducing Risks Posed by 
+Synthetic Content 
+An Overview of Technical Approaches to Digital Content 
+Transparency  
+ 
+ 
+ 
+This publication is available free of charge from: 
+https://doi.org/10.6028/NIST.AI.100-4
+
+--- Page 2 ---
+NIST Trustworthy and Responsible AI  
+NIST AI 100-4 
+Reducing Risks Posed by 
+Synthetic Content 
+An Overview of Technical Approaches to Digital Content 
+Transparency  
+ 
+ 
+ 
+This publication is available free of charge from: 
+https://doi.org/10.6028/NIST.AI.100-4 
+ 
+November 2024 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+U.S. Department of Commerce  
+Gina M. Raimondo, Secretary 
+National Institute of Standards and Technology  
+Laurie E. Locascio, NIST Director and Under Secretary of Commerce for Standards and Technology
+
+--- Page 3 ---
+Disclaimer 
+Certain commercial entities, equipment, or materials may be identified in this document in order to adequately 
+describe an experimental procedure or concept. Such identification is not intended to imply recommendation or 
+endorsement by the National Institute of Standards and Technology, nor is it intended to imply that the entities, 
+materials, or equipment are necessarily the best available for the purpose. Any mention in the text of commercial, 
+non-profit, academic partners, or their products, or references is for information only; it is not intended to imply 
+endorsement or recommendation by any U.S. Government agency. 
+NIST Technical Series Policies 
+Copyright, Use, and Licensing Statements 
+NIST Technical Series Publication Identifier Syntax 
+Publication History 
+Approved by the NIST Editorial Review Board on 2024-11-18
+
+--- Page 4 ---
+i 
+ 
+Acknowledgments 
+This report could not have been accomplished without the many helpful comments and contributions from 
+the community and NIST staff and guest researchers: Bilva Chandra, Jesse Dunietz, George Awad, Yooyoung 
+Lee, Peter Fontana, Razvan Amironesei, Mark Przybocki, Kamie Roberts, Mat Heyman, and Elham Tabassi.
+
+--- Page 5 ---
+ii 
+ 
+Table of Contents 
+1 
+Summary ..............................................................................................................................................1 
+2 
+Harms and Risks from Synthetic Content ...............................................................................................2 
+3 
+Digital Content Transparency Approaches, Issues, and Opportunities .....................................................3 
+3.1.1 
+Digital Watermarking ................................................................................................................ 5 
+3.1.2 
+Metadata Recording ............................................................................................................... 15 
+3.2.1 
+Technical Methods for Automated Synthetic Content Detection .......................................... 23 
+3.2.2 
+Detection Performance and Additional Considerations by Modality ..................................... 27 
+3.3.1 
+Examples Related to Challenges in User Experience and Perception ..................................... 30 
+3.3.2 
+Case Studies ............................................................................................................................ 31 
+4 
+Testing and Evaluating Digital Content Transparency Techniques ......................................................... 32 
+4.1.1 
+Testing and Evaluating Digital Watermarking Techniques ..................................................... 32 
+4.1.2 
+Testing and Evaluating Metadata Recording Techniques ....................................................... 33 
+4.2.1 
+Testing and Evaluating Provenance Data Detection Techniques ........................................... 33 
+4.2.2 
+Testing and Evaluating Automated Content-Based Detection Techniques ............................ 33 
+4.2.3 
+Testing and Evaluating Human-Assisted Detection Techniques ............................................. 34 
+5 
+Techniques for Preventing and Reducing Harms from AI-Generated Child Sexual Abuse Material and AI-
+Generated Non-Consensual Intimate Imagery ............................................................................................ 34 
+5.1.1 
+Considerations for Training Data Filtering .............................................................................. 35 
+5.2.1 
+Considerations for Input Data Filtering ................................................................................... 36 
+5.3.1 
+Considerations for Image Output Filtering ............................................................................. 37 
+5.4.1 
+Considerations for Hashing Confirmed AIG-CSAM and AIG-NCII ............................................ 37 
+5.5.1 
+Considerations for Provenance Data Tracking Techniques for AIG-CSAM and AIG-NCII ....... 39

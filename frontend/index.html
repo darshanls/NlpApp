@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>VeritasRAG — Self-Corrective Agentic RAG | News &amp; Media Verification</title>
+  <link rel="stylesheet" href="/static/styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <div class="brand-mark">V</div>
+        <div>
+          <h1>VeritasRAG <span class="domain-pill">News &amp; Media Verification</span></h1>
+          <p class="subtitle">Self-Corrective Agentic RAG (CRAG / Self-RAG Inspired) &bull; LangGraph + ChromaDB + DeBERTa NLI</p>
+        </div>
+      </div>
+      <div class="topbar-actions">
+        <span id="engineStatusPill" class="status-pill">Checking backend...</span>
+        <div class="export-group">
+          <button class="btn btn-outline btn-sm" id="exportMdBtn" title="Export Markdown Audit Log">Export MD</button>
+          <button class="btn btn-outline btn-sm" id="exportJsonBtn" title="Export JSON Audit Log">Export JSON</button>
+          <button class="btn btn-outline btn-sm" id="exportHtmlBtn" title="Export Printable HTML Audit Report">Export Report</button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- TOP CONTROL DECK: Ingestion + Query & Self-Correction Controls -->
+    <section class="control-deck">
+      <!-- Ingestion & Corpus Panel -->
+      <div class="panel ingestion-panel">
+        <div class="panel-header">
+          <h2>1. Multi-Format Knowledge Corpus</h2>
+          <div class="panel-actions">
+            <button class="btn btn-primary btn-sm" id="loadCuratedBtn">Load Curated Dataset</button>
+            <button class="btn btn-ghost btn-sm" id="clearCorpusBtn">Clear DB</button>
+          </div>
+        </div>
+
+        <div id="dropZone" class="drop-zone" tabindex="0">
+          <input type="file" id="fileInput" multiple accept=".pdf,.txt,.md,.png,.jpg,.jpeg,.webp,.bmp" hidden />
+          <div class="drop-zone-content">
+            <strong>Bulk Document Upload</strong>
+            <span>Drop or click to upload <code>.pdf</code> (Long/Short), <code>.txt</code>, or <code>.png/.jpg</code> (OCR + Vision)</span>
+          </div>
+        </div>
+        <div id="uploadFeedback" class="upload-feedback hidden"></div>
+
+        <div class="corpus-stats-grid" id="corpusStatsGrid">
+          <div class="stat-chip"><span class="chip-label">Long PDFs</span><strong id="statLongPdf">0</strong></div>
+          <div class="stat-chip"><span class="chip-label">Short PDFs</span><strong id="statShortPdf">0</strong></div>
+          <div class="stat-chip"><span class="chip-label">Texts (.txt)</span><strong id="statTxt">0</strong></div>
+          <div class="stat-chip"><span class="chip-label">Images (OCR)</span><strong id="statImage">0</strong></div>
+          <div class="stat-chip accent"><span class="chip-label">Total Chunks</span><strong id="statChunks">0</strong></div>
+        </div>
+
+        <details class="corpus-list-details">
+          <summary>Indexed Documents (<span id="docCountSummary">0</span>)</summary>
+          <div id="documentList" class="doc-list"></div>
+        </details>
+      </div>
+
+      <!-- Query & Self-Correction Controls Panel -->
+      <div class="panel query-panel">
+        <div class="panel-header">
+          <h2>2. Verification Query &amp; Agent Controls</h2>
+          <span class="hint-text">Try a clear query, an acronym query (triggers rewrite), or an out-of-domain query (triggers fallback)</span>
+        </div>
+
+        <form id="queryForm">
+          <div class="query-input-row">
+            <textarea
+              id="queryInput"
+              rows="2"
+              placeholder="Ask a News & Media Verification question (e.g., What did Ofcom report about UK adults encountering misinformation, or how does lateral reading verify sources?)"
+              required
+            ></textarea>
+            <button type="submit" class="btn btn-run" id="runQueryBtn">Verify &amp; Answer</button>
+          </div>
+
+          <div class="preset-row">
+            <span class="preset-label">Quick Test Queries:</span>
+            <button type="button" class="preset-btn" data-query="What percentage of UK adults encountered misinformation according to Ofcom, and how confident are they identifying AI-generated media?">Grounded Multi-Source</button>
+            <button type="button" class="preset-btn" data-query="Explain DNR selective news avoidance and deepfake security risks.">Ambiguous / Acronym (Rewrite Test)</button>
+            <button type="button" class="preset-btn" data-query="How to spot fake news and what is the difference between disinformation, misinformation, and hoax?">OCR Infographic Query</button>
+            <button type="button" class="preset-btn" data-query="What was NASA's exact liquid methane consumption for the Artemis III lunar lander engine in 2026?">Out-of-Domain (Safe Fallback)</button>
+          </div>
+
+          <div class="controls-grid">
+            <label class="control-item">
+              <span>Max Self-Correction Retries: <strong id="maxRetriesVal">2</strong></span>
+              <input type="range" id="maxRetriesInput" min="1" max="3" step="1" value="2" />
+            </label>
+            <label class="control-item">
+              <span>Top-K Retrieval Depth: <strong id="topKVal">6</strong></span>
+              <input type="range" id="topKInput" min="2" max="12" step="1" value="6" />
+            </label>
+            <label class="control-item">
+              <span>Execution Mode</span>
+              <select id="modeSelect">
+                <option value="auto" selected>Auto (Cloud Key or Local NLI)</option>
+                <option value="local">Local Offline (DeBERTa NLI)</option>
+                <option value="cloud">Cloud LLM (API Key)</option>
+              </select>
+            </label>
+            <label class="control-item">
+              <span>Cloud Provider</span>
+              <select id="providerSelect">
+                <option value="gemini" selected>Google Gemini</option>
+                <option value="openai">OpenAI</option>
+                <option value="groq">Groq</option>
+              </select>
+            </label>
+          </div>
+
+          <details class="api-settings-details">
+            <summary>Optional Cloud LLM API Key &amp; Model Override (runs offline without key)</summary>
+            <div class="api-settings-grid">
+              <input type="password" id="apiKeyInput" placeholder="Optional API key (Gemini / OpenAI / Groq)" autocomplete="off" />
+              <input type="text" id="modelInput" placeholder="Optional model override (e.g., gemini-2.5-flash)" />
+            </div>
+          </details>
+        </form>
+      </div>
+    </section>
+
+    <!-- REAL-TIME SELF-CORRECTION STATE MACHINE GRAPH -->
+    <section class="panel state-graph-panel">
+      <div class="panel-header">
+        <h2>3. Real-Time Self-Correction State Transitions (LangGraph)</h2>
+        <div id="liveStatusText" class="live-status">Idle &mdash; Ready to execute verification graph</div>
+      </div>
+
+      <div class="graph-flow" id="graphFlow">
+        <div class="graph-node" data-node="retrieve">
+          <div class="node-badge">START</div>
+          <div class="node-title">Vector Retrieve</div>
+          <div class="node-sub">ChromaDB + BGE</div>
+        </div>
+        <div class="graph-arrow">&rarr;</div>
+        <div class="graph-node" data-node="grade_documents">
+          <div class="node-badge">NODE 1</div>
+          <div class="node-title">Retrieval Grader</div>
+          <div class="node-sub">Filter Noise</div>
+        </div>
+        <div class="graph-arrow">&rarr;</div>
+        <div class="graph-node branch-node" data-node="rewrite_query">
+          <div class="node-badge">NODE 2</div>
+          <div class="node-title">Query Rewriter</div>
+          <div class="node-sub">Loop on Fail</div>
+        </div>
+        <div class="graph-arrow">&rarr;</div>
+        <div class="graph-node" data-node="generate">
+          <div class="node-badge">SYNTH</div>
+          <div class="node-title">Grounded Gen</div>
+          <div class="node-sub">Cited Draft</div>
+        </div>
+        <div class="graph-arrow">&rarr;</div>
+        <div class="graph-node" data-node="check_hallucinations">
+          <div class="node-badge">NODE 3</div>
+          <div class="node-title">Hallucination Check</div>
+          <div class="node-sub">NLI / Claim Audit</div>
+        </div>
+        <div class="graph-arrow">&rarr;</div>
+        <div class="graph-node" data-node="finalize">
+          <div class="node-badge">PASS</div>
+          <div class="node-title">Verified Output</div>
+          <div class="node-sub">Confidence Badge</div>
+        </div>
+        <div class="graph-node fallback-node" data-node="safe_fallback">
+          <div class="node-badge">FALLBACK</div>
+          <div class="node-title">Safe Abstention</div>
+          <div class="node-sub">Insufficient Data</div>
+        </div>
+      </div>
+
+      <div id="transitionTimeline" class="transition-timeline"></div>
+    </section>
+
+    <!-- STRUCTURED TWO-COLUMN OUTPUT LAYOUT -->
+    <section class="two-col-output">
+      <!-- LEFT COLUMN: Verified Final Answer -->
+      <div class="panel output-col">
+        <div class="panel-header">
+          <h2>Verified Final Answer</h2>
+          <div class="badge-cluster">
+            <span id="confidenceBadge" class="conf-badge conf-idle">Awaiting Query</span>
+          </div>
+        </div>
+
+        <div id="confidenceReason" class="conf-reason">Submit a query above to inspect groundedness verification and confidence scoring.</div>
+
+        <div class="groundedness-meter-wrap" id="groundednessMeterWrap">
+          <div class="meter-label-row">
+            <span>Groundedness Score</span>
+            <strong id="groundednessPct">--</strong>
+          </div>
+          <div class="meter-track"><div id="groundednessFill" class="meter-fill" style="width: 0%;"></div></div>
+        </div>
+
+        <div id="verifiedAnswerBody" class="answer-box empty-state">
+          Verified, citation-backed answer will appear here after passing Retrieval Grading and Hallucination Verification.
+        </div>
+
+        <div class="citations-section">
+          <h3>Verified Evidence Citations</h3>
+          <div id="citationsList" class="citations-list empty-state-sm">No citations yet.</div>
+        </div>
+      </div>
+
+      <!-- RIGHT COLUMN: Self-Correction & Grading Audit Log -->
+      <div class="panel output-col">
+        <div class="panel-header">
+          <h2>Self-Correction &amp; Grading Audit Log</h2>
+          <span id="sessionIdTag" class="session-tag">Session: --</span>
+        </div>
+
+        <div class="audit-kpis">
+          <div class="audit-kpi"><span>Rewrites</span><strong id="kpiRewrites">0</strong></div>
+          <div class="audit-kpi"><span>Relevant</span><strong id="kpiRelevant">0</strong></div>
+          <div class="audit-kpi"><span>Irrelevant</span><strong id="kpiIrrelevant">0</strong></div>
+          <div class="audit-kpi"><span>Filtered %</span><strong id="kpiFiltered">0%</strong></div>
+          <div class="audit-kpi"><span>Hallucination</span><strong id="kpiHallucination">--</strong></div>
+        </div>
+
+        <div class="audit-subblock">
+          <h3>Query Rewrite Trace</h3>
+          <div id="rewriteLog" class="rewrite-log empty-state-sm">No rewrite triggered yet.</div>
+        </div>
+
+        <div class="audit-subblock">
+          <h3>Chunk Relevance Grades (Retrieval Grader)</h3>
+          <div id="chunkGradesList" class="chunk-grades-list empty-state-sm">Retrieved chunk relevance grades will appear here.</div>
+        </div>
+
+        <div class="audit-subblock">
+          <h3>Hallucination &amp; Groundedness Verification</h3>
+          <div id="hallucinationClaimsList" class="claims-list empty-state-sm">Claim-level verification breakdown will appear here.</div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script src="/static/app.js"></script>
+</body>
+</html>
